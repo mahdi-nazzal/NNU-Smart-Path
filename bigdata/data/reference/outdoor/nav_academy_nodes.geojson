@@ -1,0 +1,221 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": "gate-main",
+        "kind": "gate",
+        "campus": "academy",
+        "nameAr": "البوابة الرئيسية",
+        "nameEn": "Main Gate",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [35.222246769671735, 32.2271438259336]
+      },
+      "id": 71
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": "entrance-11-1",
+        "kind": "entrance",
+        "campus": "academy",
+        "forCollegeId": 11,
+          "building": "college-11",
+        "nameAr": "مدخل كلية الهندسة",
+        "nameEn": "Engineering Entrance",
+        "wheelchair": "no"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [35.22365730837694, 32.22758478993592]
+      },
+      "id": 72
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": "entrance-11-2",
+        "kind": "entrance",
+        "campus": "academy",
+        "forCollegeId": 11,
+        "building": "college-11",
+
+        "nameAr": "مدخل كلية الهندسة (الخلفي)",
+        "nameEn": "Engineering Entrance (Rear)",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [35.22316732776042, 32.22743664182023]
+      },
+      "id": 73
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": "entrance-korean-park",
+        "kind": "entrance",
+        "campus": "academy",
+        "nameAr": "مدخل الكوري - موقف سيارات",
+        "nameEn": "Korean Center Entrance - Parking",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [35.22050549548291, 32.227462334392655]
+      },
+      "id": 74
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": "entrance-14-1",
+        "building": "college-14-science-optics",
+
+        "kind": "entrance",
+        "campus": "academy",
+        "forCollegeId": 14,
+        "nameAr": "مدخل كلية العلوم",
+        "nameEn": "Science Entrance",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [35.22310483374355, 32.22787525057491]
+      },
+      "id": 75
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": "entrance-centers-1",
+        "kind": "entrance",
+        "campus": "academy",
+        "nameAr": "مدخل المراكز العلمية",
+        "nameEn": "Scientific Centers Entrance",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [35.2200736756331, 32.2281850346381]
+      },
+      "id": 76
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": "entrance-pharm-1",
+        "kind": "entrance",
+        "campus": "academy",
+        "forCollegeId": 19,
+    "building": "college-pharmacy",
+
+        "nameAr": "مدخل كلية الصيدلة",
+        "nameEn": "Pharmacy Entrance",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [35.2210593900146, 32.22862830618567]
+      },
+      "id": 77
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": "entrance-med-1",
+        "kind": "entrance",
+        "campus": "academy",
+        "forCollegeId": 17,
+       "building": "college-med-health",
+
+        "nameAr": "مدخل كلية الطب",
+        "nameEn": "Medicine Entrance",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [35.221648538826116, 32.228544164614235]
+      },
+      "id": 78
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": "entrance-arts-1",
+        "kind": "entrance",
+        "campus": "academy",
+        "forCollegeId": 22,
+        "building": "college-22",
+
+        "nameAr": "مدخل كلية الفنون",
+        "nameEn": "Fine Arts Entrance",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [35.221495282268734, 32.22782974445897]
+      },
+      "id": 79
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": "entrance-law-1",
+        "kind": "entrance",
+        "campus": "academy",
+        "forCollegeId": 26,
+                  "building": "college-26-law-media",
+
+        "nameAr": "مدخل كلية القانون والإعلام",
+        "nameEn": "Law & Media Entrance",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [35.22032429312364, 32.227869417492556]
+      },
+      "id": 80
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": "entrance-childhood-1",
+        "kind": "entrance",
+        "campus": "academy",
+        "nameAr": "مدخل مركز النجاح للطفولة",
+        "nameEn": "Najah Childhood Center Entrance",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [35.21956002388109, 32.22795144154455]
+      },
+      "id": 81
+    },
+{
+  "type": "Feature",
+  "properties": {
+    "fid": "gate-south",
+    "kind": "gate",
+    "campus": "academy",
+    "nameAr": "البوابة الجنوبية",
+    "nameEn": "South Gate",
+    "wheelchair": "yes"
+  },
+  "geometry": {
+    "type": "Point",
+      "coordinates": [
+              35.22443114407949,
+              32.22792332029286
+            ]
+  },
+  "id": 82
+}
+
+  ]
+}
