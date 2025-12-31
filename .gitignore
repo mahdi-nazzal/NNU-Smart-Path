@@ -1,0 +1,16 @@
+# large archives / binaries
+*.zip
+
+# spark/scala build outputs
+bigdata/spark/target/
+bigdata/spark/project/target/
+bigdata/spark/project/project/target/
+*.class
+*.jar
+
+# python cache
+__pycache__/
+*.pyc
+
+# node
+node_modules/

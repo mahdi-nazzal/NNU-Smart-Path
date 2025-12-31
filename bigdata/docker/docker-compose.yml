@@ -1,0 +1,90 @@
+version: "3.8"
+
+name: nnu-smartpath
+
+networks:
+  smartpath-net:
+    driver: bridge
+
+volumes:
+  mongo_data:
+
+services:
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.6.0.amd64
+    container_name: smartpath-zookeeper
+    networks: [smartpath-net]
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    ports:
+      - "2181:2181"
+
+  kafka:
+    image: confluentinc/cp-kafka:7.6.0.amd64
+    container_name: smartpath-kafka
+    networks: [smartpath-net]
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"    # host access: localhost:9092
+      - "29092:29092"  # container access: smartpath-kafka:29092 (Kafka UI)
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: "smartpath-zookeeper:2181"
+
+      # Two listeners: one for host (EXTERNAL), one for docker network (INTERNAL)
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: "INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT"
+      KAFKA_LISTENERS: "INTERNAL://0.0.0.0:29092,EXTERNAL://0.0.0.0:9092"
+      KAFKA_ADVERTISED_LISTENERS: "INTERNAL://smartpath-kafka:29092,EXTERNAL://localhost:9092"
+      KAFKA_INTER_BROKER_LISTENER_NAME: "INTERNAL"
+
+      # Single broker constraints
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_MIN_INSYNC_REPLICAS: 1
+
+      # Reduce startup friction in demo
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: smartpath-kafka-ui
+    networks: [smartpath-net]
+    depends_on:
+      - kafka
+    ports:
+      - "8080:8080"
+    environment:
+      KAFKA_CLUSTERS_0_NAME: "local"
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: "smartpath-kafka:29092"
+      DYNAMIC_CONFIG_ENABLED: "true"
+
+  mongo:
+    image: mongo:7
+    container_name: smartpath-mongo
+    networks: [smartpath-net]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: rootpass
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  mongo-express:
+    image: mongo-express:1.0.2
+    container_name: smartpath-mongo-express
+    networks: [smartpath-net]
+    depends_on:
+      - mongo
+    ports:
+      - "8081:8081"
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: root
+      ME_CONFIG_MONGODB_ADMINPASSWORD: rootpass
+      ME_CONFIG_MONGODB_SERVER: smartpath-mongo
+      ME_CONFIG_BASICAUTH_USERNAME: admin
+      ME_CONFIG_BASICAUTH_PASSWORD: admin123
